@@ -1,0 +1,49 @@
+services:
+  # Type of service
+  type: web
+  
+  # Name of your service
+  name: food-ordering-api
+  
+  # Environment variables
+  env:
+    - key: NODE_ENV
+      value: production
+    - key: PORT
+      value: 5000
+    - key: MONGODB_URI
+      sync: false # Set this in Render dashboard
+    - key: JWT_SECRET
+      sync: false # Set this in Render dashboard
+    - key: JWT_EXPIRE
+      value: 7d
+    - key: ADMIN_EMAIL
+      value: admin@foodapp.com
+    - key: ADMIN_PASSWORD
+      sync: false # Set this in Render dashboard
+    - key: FRONTEND_URL
+      sync: false # Set this in Render dashboard
+    - key: MAX_FILE_SIZE
+      value: 5242880
+    - key: UPLOAD_PATH
+      value: uploads/
+    - key: RATE_LIMIT_WINDOW
+      value: 15
+    - key: RATE_LIMIT_MAX
+      value: 100
+
+  # Build and start commands
+  buildCommand: npm install
+  startCommand: npm start
+
+  # Auto-deploy configuration
+  autoDeploy: true
+  
+  # Health check
+  healthCheckPath: /api/health
+  
+  # Instance type
+  instanceType: free
+  
+  # Region
+  region: oregon
